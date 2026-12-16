@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+    <meta charset="UTF-8">
+    <title>Тэст — Знак бяды</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Знак бяды</h1>
+    <p>Выпрабаванне 2: Праверка ведаў</p>
+    <nav>
+        <a href="index.html">Галоўная</a>
+        <a href="crossword.html">1. Крыжаванка: Хутар</a>
+        <a href="quiz.html" class="active">2. Тэст</a>
+        <a href="cards.html">3. Карткі: Сімвалы</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="image-placeholder">
+        <img src="9.jpg" alt="Месца для вашага малюнка (пакладзіце файл quiz-bg.jpg у папку images)">
+    </div>
+
+    <h2>Праверце свае веды аповесці (10 пытанняў)</h2>
+    <p style="margin-bottom: 20px;">Выберыце адзін правільны варыянт адказу ў кожным пытанні.</p>
+
+    <form id="quiz-form">
+        <div class="question-block">
+            <p><strong>1. Як звалі галоўнага героя, мужа Сцепаніды?</strong></p>
+            <label><input type="radio" name="q1" value="a"> Васіль</label>
+            <label><input type="radio" name="q1" value="b"> Пятрок</label>
+            <label><input type="radio" name="q1" value="c"> Лявон</label>
+        </div>
+
+        <div class="question-block">
+            <p><strong>2. Што Пятрок гнаў таемна ад Сцепаніды, каб задобрыць немцаў і паліцаяў?</strong></p>
+            <label><input type="radio" name="q2" value="a"> Самагонку</label>
+            <label><input type="radio" name="q2" value="b"> Квас</label>
+            <label><input type="radio" name="q2" value="c"> Мядуху</label>
+        </div>
+
+        <div class="question-block">
+            <p><strong>3. Які першы «знак бяды» ўбачыла Сцепаніда ў пачатку аповесці?</strong></p>
+            <label><input type="radio" name="q3" value="a"> Пажар у суседняй вёсцы</label>
+            <label><input type="radio" name="q3" value="b"> Мёртвага жаўрука каля крыжа на Галгофе</label>
+            <label><input type="radio" name="q3" value="c"> Зграю чорных крумкачоў над дахам</label>
+        </div>
+
+        <div class="question-block">
+            <p><strong>4. Адкуль у Сцепаніды з'явілася неразарваная авіябомба?</strong></p>
+            <label><input type="radio" name="q4" value="a"> Знайшла ў лесе ў варонцы</label>
+            <label><input type="radio" name="q4" value="b"> Пакінулі партызаны</label>
+            <label><input type="radio" name="q4" value="c"> Выменяла ў паліцаяў</label>
+        </div>
+
+        <div class="question-block">
+            <p><strong>5. Хто з паліцаяў быў самым жорсткім у адносінах да старых?</strong></p>
+            <label><input type="radio" name="q5" value="a"> Гуж і Каландзёнак</label>
+            <label><input type="radio" name="q5" value="b"> Недасека і Карніла</label>
+            <label><input type="radio" name="q5" value="c"> Патап і Сямён</label>
+        </div>
+
+        <div class="question-block">
+            <p><strong>6. Як звалі карову, якая была галоўнай карміцелькай на хутары Багацькаў?</strong></p>
+            <label><input type="radio" name="q6" value="a"> Зорка</label>
+            <label><input type="radio" name="q6" value="b"> Бабоўка</label>
+            <label><input type="radio" name="q6" value="c"> Лыска</label>
+        </div>
+
+        <div class="question-block">
+            <p><strong>7. Якую пасаду займала Сцепаніда ў калгасе да пачатку вайны?</strong></p>
+            <label><input type="radio" name="q7" value="a"> Старшыня калгаса</label>
+            <label><input type="radio" name="q7" value="b"> Брыгадзір і актывістка</label>
+            <label><input type="radio" name="q7" value="c"> Настаўніца ў школе</label>
+        </div>
+
+        <div class="question-block">
+            <p><strong>8. Хто дапамог Сцепанідзе і Петраку атрымаць зямлю на Яхімаўшчыне ў 1920-я гады?</strong></p>
+            <label><input type="radio" name="q8" value="a"> Старшыня камітэта беднаты Лявон</label>
+            <label><input type="radio" name="q8" value="b"> Сусед Іван</label>
+            <label><input type="radio" name="q8" value="c"> Сваякі з горада</label>
+        </div>
+
+        <div class="question-block">
+            <p><strong>9. Якую зброю знайшоў у лесе і прынёс на хутар нямы пастушок Янка?</strong></p>
+            <label><input type="radio" name="q9" value="a"> Гранату</label>
+            <label><input type="radio" name="q9" value="b"> Кулямёт</label>
+            <label><input type="radio" name="q9" value="c"> Вінтоўку</label>
+        </div>
+
+        <div class="question-block">
+            <p><strong>10. Што зрабіла Сцепаніда ў фінале аповесці, калі паліцаі прыйшлі па яе?</strong></p>
+            <label><input type="radio" name="q10" value="a"> Уцякла ў лес да партызанаў</label>
+            <label><input type="radio" name="q10" value="b"> Падпаліла хату з сабой і бомбай у печы</label>
+            <label><input type="radio" name="q10" value="c"> Здалася ў палон</label>
+        </div>
+
+        <button type="button" class="btn" id="submit-btn" onclick="finishQuiz()">Завяршыць тэст</button>
+    </form>
+
+    <div id="quiz-result" class="result-box"></div>
+</div>
+
+<script>
+function finishQuiz() {
+    const correct = {
+        q1: 'b',
+        q2: 'a',
+        q3: 'b',
+        q4: 'a',
+        q5: 'a',
+        q6: 'b',
+        q7: 'b',
+        q8: 'a',
+        q9: 'c',
+        q10: 'b'
+    };
+
+    let score = 0;
+
+    for (let q in correct) {
+        let selected = document.querySelector(`input[name="${q}"]:checked`);
+        if (selected && selected.value === correct[q]) {
+            score++;
+        }
+    }
+
+    document.getElementById('submit-btn').disabled = true;
+    const resBox = document.getElementById('quiz-result');
+    resBox.style.display = "block";
+    resBox.style.backgroundColor = score >= 8 ? "#16a34a" : (score >= 5 ? "#d97706" : "#dc2626");
+    resBox.textContent = `Тэст завершаны! Ваш вынік: ${score} з 10 правільных адказаў.`;
+}
+</script>
+
+</body>
+</html>

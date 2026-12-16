@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+    <meta charset="UTF-8">
+    <title>Знак бяды — Інтэрактыўны квэст</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Стылі для картак персанажаў на галоўнай старонцы */
+        .chars-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e7dec8;
+        }
+
+        .chars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+            margin-top: 20px;
+        }
+
+        .char-card {
+            background-color: #fdfbf7;
+            border: 1px solid #e7dec8;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .char-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(74, 107, 83, 0.15);
+        }
+
+        .char-photo {
+            width: 100%;
+            height: 220px;
+            background-color: #fef9c3;
+            border-bottom: 3px solid #d97706;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #92400e;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .char-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .char-info {
+            padding: 18px;
+        }
+
+        .char-info h3 {
+            color: #36523e;
+            font-family: 'Georgia', serif;
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+        }
+
+        .char-role {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: bold;
+            color: #d97706;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .char-info p {
+            font-size: 0.95rem;
+            color: #44403c;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Знак бяды</h1>
+    <p>Па матывах аповесці Васіля Быкава</p>
+    <nav>
+        <a href="index.html" class="active">Галоўная</a>
+        <a href="crossword.html">1. Крыжаванка: Хутар</a>
+        <a href="quiz.html">2. Тэст</a>
+        <a href="cards.html">3. Карткі: Супастаўленні</a>
+    </nav>
+</header>
+
+<div class="container">
+    <!-- Галоўны банер -->
+    <div class="image-placeholder">
+        <img src="1.jpg" alt="Месца для галоўнай карцінкі (пакладзіце файл banner.jpg у папку images)">
+    </div>
+
+    <h2>Пра праект</h2>
+    <p>Сардэчна запрашаем на інтэрактыўны сайт, прысвечаны знакамітай аповесці народнага пісьменніка Беларусі Васіля Быкава «Знак бяды». Гісторыя Сцепаніды і Петрака Багацькаў на хутары Яхімаўшчына — гэта трагічны летапіс чалавечай годнасці перад абліччам вайны і зла.</p>
+    <p style="margin-top: 10px;">Пазнаёмцеся з галоўнымі героямі твора, а затым праверце свае веды ў трох інтэрактыўных гульнях:</p>
+
+    <!-- Тры міні-гульні -->
+    <div class="games-grid">
+        <div class="game-card">
+            <div>
+                <h3>1. Крыжаванка</h3>
+                <p>Узгадайце дэталі побыту, прадметы і ўладкаванне хутара Яхімаўшчына (10 слоў).</p>
+            </div>
+            <a href="crossword.html" class="btn">Пачаць крыжаванку</a>
+        </div>
+
+        <div class="game-card">
+            <div>
+                <h3>2. Тэст па сюжэце</h3>
+                <p>Праверце, наколькі ўважліва вы чыталі аповесць (10 пытанняў без абмежавання часу).</p>
+            </div>
+            <a href="quiz.html" class="btn">Прайсці тэст</a>
+        </div>
+
+        <div class="game-card">
+            <div>
+                <h3>3. Карткі</h3>
+                <p>Супастаўце герояў, месцы і важныя прадметы з іх роляй у аповесці (10 пар).</p>
+            </div>
+            <a href="cards.html" class="btn">Гуляць у карткі</a>
+        </div>
+    </div>
+
+    <!-- Раздзел з персанажамі -->
+    <div class="chars-section">
+        <h2>Галоўныя персанажы аповесці</h2>
+        <p>Героі, чые лёсы перапляліся на хутары Яхімаўшчына:</p>
+
+        <div class="chars-grid">
+            <!-- Персанаж 1 -->
+            <div class="char-card">
+                <div class="char-photo">
+                    <img src="2.jpg" alt="Фота Сцепаніды (пакладзіце stepanida.jpg у папку images)">
+                </div>
+                <div class="char-info">
+                    <h3>Сцепаніда Багацька</h3>
+                    <span class="char-role">Гаспадыня хутара</span>
+                    <p>Рашучая, працавітая і гордая жанчына з вострым пачуццём справядлівасці. Не скарылася перад акупантамі і ў фінале абрала смерць у агні замест палону.</p>
+                </div>
+            </div>
+
+            <!-- Персанаж 2 -->
+            <div class="char-card">
+                <div class="char-photo">
+                    <img src="3.jpg" alt="Фота Петрака (пакладзіце petrok.jpg у папку images)">
+                </div>
+                <div class="char-info">
+                    <h3>Пятрок Багацька</h3>
+                    <span class="char-role">Гаспадар хутара</span>
+                    <p>Ціхі, памяркоўны і добры чалавек, майстар на ўсе рукі. Спачатку спадзяваўся перачакаць бяду ціхмянасцю, але перад смерцю знайшоў у сабе сілы выказаць пратэст катам.</p>
+                </div>
+            </div>
+
+            <!-- Персанаж 3 -->
+            <div class="char-card">
+                <div class="char-photo">
+                    <img src="4.jpg" alt="Фота Янкі (пакладзіце yanka.jpg у папку images)">
+                </div>
+                <div class="char-info">
+                    <h3>Пастушок Янка</h3>
+                    <span class="char-role">Хлопчык-сірата</span>
+                    <p>Нямы вясковы падлетак, які дапамагаў старым па гаспадарцы. Менавіта ён знайшоў у лесе вінтоўку, якая стала для Сцепаніды сімвалам супраціўлення.</p>
+                </div>
+            </div>
+
+            <!-- Персанаж 4 -->
+            <div class="char-card">
+                <div class="char-photo">
+                    <img src="5.jpg" alt="Фота Гужа (пакладзіце guzh.jpg у папку images)">
+                </div>
+                <div class="char-info">
+                    <h3>Паліцай Гуж</h3>
+                    <span class="char-role">Здраднік і кат</span>
+                    <p>Былы аднавясковец Багацькаў, які ў вайну пайшоў служыць немцам. Злосны і помслівы, ён з асаблівай жорсткасцю здзекаваўся са старых гаспадароў хутара.</p>
+                </div>
+            </div>
+
+            <!-- Персанаж 5 -->
+            <div class="char-card">
+                <div class="char-photo">
+                    <img src="6.jpg" alt="Фота Каландзёнка (пакладзіце kalandzenak.jpg у папку images)">
+                </div>
+                <div class="char-info">
+                    <h3>Каландзёнак</h3>
+                    <span class="char-role">Паліцай</span>
+                    <p>Хітры і бязлітасны прыслужнік акупантаў. Разам з Гужам рабаваў хутар Яхімаўшчына, растаптаў любімую скрыпку Петрака і застрэліў карову Бабоўку.</p>
+                </div>
+            </div>
+
+            <!-- Персанаж 6 -->
+            <div class="char-card">
+                <div class="char-photo">
+                    <img src="7.jpg" alt="Фота Лявона (пакладзіце lyavon.jpg у папку images)">
+                </div>
+                <div class="char-info">
+                    <h3>Старшыня Лявон</h3>
+                    <span class="char-role">Кіраўнік камбеда</span>
+                    <p>Справядлівы чалавек з успамінаў Сцепаніды пра 1920-я гады. Дапамог сям'і Багацькаў атрымаць зямлю на Яхімаўшчыне і пачаць новае жыццё.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

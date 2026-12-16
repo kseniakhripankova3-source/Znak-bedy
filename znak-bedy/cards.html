@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+    <meta charset="UTF-8">
+    <title>Карткі — Знак бяды</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Знак бяды</h1>
+    <p>Выпрабаванне 3: Героі, падзеі і дэталі</p>
+    <nav>
+        <a href="index.html">Галоўная</a>
+        <a href="crossword.html">1. Крыжаванка: Хутар</a>
+        <a href="quiz.html">2. Тэст</a>
+        <a href="cards.html" class="active">3. Карткі: Супастаўленні</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="image-placeholder">
+        <img src="10.jpg" alt="Месца для вашага малюнка (пакладзіце файл cards-bg.jpg у папку images)">
+    </div>
+
+    <h2>Знайдзіце правільную пару (10 супастаўленняў)</h2>
+    <p>Націсніце спачатку на картку злева, а потым на адпаведную ёй картку справа.</p>
+
+    <div class="cards-container">
+        <div class="card-column" id="left-col"></div>
+        <div class="card-column" id="right-col"></div>
+    </div>
+
+    <div id="cards-result" class="result-box" style="background-color: #16a34a;">
+        Выдатна! Вы правільна знайшлі ўсе 10 пар!
+    </div>
+
+    <button type="button" class="btn" onclick="initCards()">Згуляць яшчэ раз</button>
+</div>
+
+<script>
+const pairs = [
+    { id: 1,  left: "Пятрок Багацька",       right: "Зрабіў скрыпку сваімі рукамі і гнаў самагонку для паліцаяў" },
+    { id: 2,  left: "Сцепаніда Багацька",    right: "Заклала неразарваную бомбу ў печ і падпаліла сваю хату" },
+    { id: 3,  left: "Пастушок Янка",         right: "Нямы хлопчык, які знайшоў у лесе і прынёс на хутар вінтоўку" },
+    { id: 4,  left: "Паліцай Гуж",           right: "Былы раскулачаны аднавясковец, які стаў жорсткім здраднікам" },
+    { id: 5,  left: "Старшыня Лявон",        right: "Дапамог сям'і Багацькаў атрымаць надзел зямлі на Яхімаўшчыне" },
+    { id: 6,  left: "Паліцай Каландзёнак",   right: "Бязлітасна застрэліў карову Бабоўку прама на двары хутара" },
+    { id: 7,  left: "Узгорак Галгофа",       right: "Месца каля хутара, дзе Сцепаніда ўбачыла мёртвага жаўрука" },
+    { id: 8,  left: "Яма на двары",          right: "Схованка, куды Сцепаніда схавала зброю і сямейныя рэчы" },
+    { id: 9,  left: "Самаробная скрыпка",    right: "Любімая рэч Петрака, якую растапталі ботам на вачах у гаспадара" },
+    { id: 10, left: "Мястэчкавы паліцай Патап", right: "Прымусіў Петрака везці канфіскаваную карову ў мястэчка" }
+];
+
+let selectedLeft = null;
+let matchedCount = 0;
+
+function initCards() {
+    selectedLeft = null;
+    matchedCount = 0;
+    document.getElementById('cards-result').style.display = 'none';
+
+    const leftCol = document.getElementById('left-col');
+    const rightCol = document.getElementById('right-col');
+    leftCol.innerHTML = '';
+    rightCol.innerHTML = '';
+
+    // Левы слупок па парадку
+    pairs.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'match-card';
+        div.dataset.id = item.id;
+        div.textContent = item.left;
+        div.onclick = () => selectLeft(div);
+        leftCol.appendChild(div);
+    });
+
+    // Правы слупок перамешваем выпадковым чынам
+    const shuffledRight = [...pairs].sort(() => Math.random() - 0.5);
+    shuffledRight.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'match-card';
+        div.dataset.id = item.id;
+        div.textContent = item.right;
+        div.onclick = () => selectRight(div);
+        rightCol.appendChild(div);
+    });
+}
+
+function selectLeft(el) {
+    if (el.classList.contains('matched')) return;
+    document.querySelectorAll('#left-col .match-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedLeft = el;
+}
+
+function selectRight(el) {
+    if (!selectedLeft || el.classList.contains('matched')) return;
+
+    if (selectedLeft.dataset.id === el.dataset.id) {
+        selectedLeft.classList.remove('selected');
+        selectedLeft.classList.add('matched');
+        el.classList.add('matched');
+        selectedLeft = null;
+        matchedCount++;
+
+        if (matchedCount === pairs.length) {
+            document.getElementById('cards-result').style.display = 'block';
+        }
+    } else {
+        el.style.borderColor = "#dc2626";
+        setTimeout(() => {
+            el.style.borderColor = "#d6cbb5";
+        }, 500);
+    }
+}
+
+initCards();
+</script>
+</body>
+</html>
